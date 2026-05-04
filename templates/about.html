@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}About - Brain Tumor Detection{% endblock %}
+
+{% block content %}
+<section class="about-section">
+    <div class="container">
+        <h1>About BrainScan AI</h1>
+        <p>BrainScan AI is an advanced web application designed to assist in the early detection of brain tumors using MRI scans and artificial intelligence.</p>
+        
+        <div class="about-content">
+            <div class="about-card">
+                <h2>Our Technology</h2>
+                <p>We utilize a fine-tuned ResNet50 convolutional neural network trained on thousands of MRI images to classify brain tumors into four categories: glioma, meningioma, pituitary tumors, and no tumor.</p>
+            </div>
+            
+            <div class="about-card">
+                <h2>Accuracy & Reliability</h2>
+                <p>Our AI model provides confidence scores for each prediction, helping medical professionals make informed decisions. However, this tool is not a substitute for professional medical diagnosis.</p>
+            </div>
+            
+            <div class="about-card">
+                <h2>Privacy & Security</h2>
+                <p>We prioritize patient privacy. Uploaded images are processed locally and not stored permanently on our servers.</p>
+            </div>
+        </div>
+        
+        <div class="disclaimer">
+            <h2>Medical Disclaimer</h2>
+            <p>This application is for educational and research purposes. Always consult with qualified medical professionals for accurate diagnosis and treatment.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

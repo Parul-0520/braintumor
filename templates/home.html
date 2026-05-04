@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Brain Tumor Detection{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1>Welcome to BrainScan AI</h1>
+        <p>Advanced MRI-based brain tumor detection using AI technology</p>
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('detect') }}" class="btn btn-primary">Start Detection</a>
+        {% else %}
+        <a href="{{ url_for('login') }}" class="btn btn-primary">Login to Start</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="features">
+    <div class="container">
+        <h2>Our Features</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>AI-Powered Detection</h3>
+                <p>Utilizing ResNet50 CNN model for accurate tumor classification</p>
+            </div>
+            <div class="feature-card">
+                <h3>Multiple Tumor Types</h3>
+                <p>Detects glioma, meningioma, pituitary tumors, and confirms no tumor</p>
+            </div>
+            <div class="feature-card">
+                <h3>PDF Reports</h3>
+                <p>Download detailed reports with confidence scores and descriptions</p>
+            </div>
+            <div class="feature-card">
+                <h3>Hospital Finder</h3>
+                <p>Locate nearby hospitals using integrated Google Maps</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

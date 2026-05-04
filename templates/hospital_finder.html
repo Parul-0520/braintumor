@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+ 
+{% block title %}Hospital Finder - Brain Tumor Detection{% endblock %}
+ 
+{% block extra_head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+    .hospital-finder-section { padding: 40px 0; }
+ 
+    #map-wrapper {
+        position: relative;
+        height: 480px;
+        background: #f0f4f8;
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 20px 0;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    #map {
+        height: 100%;
+        width: 100%;
+        display: none;
+    }
+    #map-placeholder {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: #555;
+    }
+    #map-placeholder .icon { font-size: 48px; }
+    #map-placeholder p { margin: 0; font-size: 15px; }
+ 
+    #locate-btn {
+        background: #1a73e8;
+        color: white;
+        border: none;
+        padding: 11px 28px;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: background 0.2s;
+    }
+    #locate-btn:hover { background: #1558b0; }
+    #locate-btn:disabled { background: #aaa; cursor: not-allowed; }
+ 
+    #map-status {
+        font-size: 13px;
+        color: #666;
+        margin: 8px 0 0;
+        min-height: 20px;
+    }
+ 
+    .hospital-info {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px 24px;
+        margin-top: 20px;
+    }
+    .hospital-info h2 { margin-top: 0; font-size: 18px; }
+    .hospital-info ul { list-style: none; padding: 0; margin: 0; }
+    .hospital-info li { padding: 7px 0; border-bottom: 1px solid #e8e8e8; font-size: 14px; }
+    .hospital-info li:last-child { border-bottom: none; }
+</style>
+{% endblock %}
+ 
+{% block content %}
+<section class="hospital-finder-section">
+    <div class="container">
+        <h1>Find Nearby Hospitals</h1>
+        <p style="color:#666">Locate medical facilities near you for further consultation</p>
+ 
+        <button id="locate-btn" onclick="locateMe()">📍 Find Hospitals Near Me</button>
+        <div id="map-status"></div>
+ 
+        <div id="map-wrapper">
+            <div id="map-placeholder">
+                <div class="icon">🗺️</div>
+                <p>Click the button above to load the map</p>
+            </div>
+            <div id="map"></div>
+        </div>
+ 
+        <div class="hospital-info">
+            <h2>🚨 Emergency Contacts (India)</h2>
+            <ul>
+                <li>🚑 <strong>Ambulance:</strong> 108</li>
+                <li>🆘 <strong>National Emergency:</strong> 112</li>
+                <li>🏥 <strong>Medical Helpline:</strong> 104</li>
+                <li>🚓 <strong>Police:</strong> 100</li>
+                <li>🔥 <strong>Fire:</strong> 101</li>
+            </ul>
+        </div>
+    </div>
+</section>
+ 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var map = null;
+var userMarker = null;
+var hospitalMarkers = [];
+var mapInitialized = false;
+ 
+function setStatus(msg) {
+    document.getElementById('map-status').textContent = msg;
+}
+ 
+function initMap(lat, lon) {
+    document.getElementById('map-placeholder').style.display = 'none';
+    document.getElementById('map').style.display = 'block';
+ 
+    if (!mapInitialized) {
+        map = L.map('map', {
+            preferCanvas: true
+        }).setView([lat, lon], 14);
+ 
+        // CartoDB tiles - much lighter and faster than default OSM
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
+            subdomains: 'abcd',
+            maxZoom: 19
+        }).addTo(map);
+ 
+        mapInitialized = true;
+    } else {
+        map.setView([lat, lon], 14);
+    }
+}
+ 
+function locateMe() {
+    var btn = document.getElementById('locate-btn');
+ 
+    if (!navigator.geolocation) {
+        setStatus('❌ Geolocation not supported by your browser.');
+        return;
+    }
+ 
+    btn.textContent = '⏳ Locating...';
+    btn.disabled = true;
+    setStatus('Getting your location...');
+ 
+    navigator.geolocation.getCurrentPosition(function(pos) {
+        var lat = pos.coords.latitude;
+        var lon = pos.coords.longitude;
+ 
+        initMap(lat, lon);
+ 
+        if (userMarker) map.removeLayer(userMarker);
+        userMarker = L.circleMarker([lat, lon], {
+            radius: 8,
+            fillColor: '#1a73e8',
+            color: 'white',
+            weight: 3,
+            fillOpacity: 1
+        }).addTo(map).bindPopup('<b>📍 You are here</b>').openPopup();
+ 
+        btn.textContent = '🔄 Refresh';
+        btn.disabled = false;
+ 
+        fetchHospitals(lat, lon);
+ 
+    }, function() {
+        setStatus('❌ Location access denied. Please allow location in your browser and try again.');
+        btn.textContent = '📍 Find Hospitals Near Me';
+        btn.disabled = false;
+    }, {
+        timeout: 10000,
+        maximumAge: 60000,
+        enableHighAccuracy: false
+    });
+}
+ 
+function fetchHospitals(lat, lon) {
+    setStatus('🔍 Searching for nearby hospitals...');
+ 
+    hospitalMarkers.forEach(function(m) { map.removeLayer(m); });
+    hospitalMarkers = [];
+ 
+    var radius = 3000;
+    var query = '[out:json][timeout:15];'
+        + '(node["amenity"="hospital"](around:' + radius + ',' + lat + ',' + lon + ');'
+        + 'way["amenity"="hospital"](around:' + radius + ',' + lat + ',' + lon + ');'
+        + 'node["amenity"="clinic"](around:' + radius + ',' + lat + ',' + lon + ');'
+        + ');out body center 15;';
+ 
+    var controller = new AbortController();
+    var timeoutId = setTimeout(function() { controller.abort(); }, 12000);
+ 
+    fetch('https://overpass-api.de/api/interpreter', {
+        method: 'POST',
+        body: 'data=' + encodeURIComponent(query),
+        signal: controller.signal
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+        clearTimeout(timeoutId);
+        var elements = data.elements || [];
+ 
+        if (elements.length === 0) {
+            setStatus('⚠️ No hospitals found within 3km.');
+            return;
+        }
+ 
+        elements.forEach(function(el) {
+            var eLat = el.lat || (el.center && el.center.lat);
+            var eLon = el.lon || (el.center && el.center.lon);
+            if (!eLat || !eLon) return;
+ 
+            var name = (el.tags && el.tags.name) || 'Hospital / Clinic';
+            var isClinic = el.tags && el.tags.amenity === 'clinic';
+            var color = isClinic ? '#e67e22' : '#e74c3c';
+            var phone = (el.tags && el.tags.phone) ? '<br>📞 ' + el.tags.phone : '';
+ 
+            var marker = L.circleMarker([eLat, eLon], {
+                radius: 9,
+                fillColor: color,
+                color: 'white',
+                weight: 2,
+                fillOpacity: 0.9
+            }).addTo(map)
+              .bindPopup('<b>' + name + '</b><br>' + (isClinic ? '🏢 Clinic' : '🏥 Hospital') + phone);
+ 
+            hospitalMarkers.push(marker);
+        });
+ 
+        setStatus('✅ Found ' + hospitalMarkers.length + ' facilities within 3km.');
+    })
+    .catch(function(err) {
+        clearTimeout(timeoutId);
+        if (err.name === 'AbortError') {
+            setStatus('⏱️ Hospital search timed out — but the map still works. Try zooming around manually.');
+        } else {
+            setStatus('❌ Could not load hospital data. Check your internet connection.');
+        }
+    });
+}
+</script>
+{% endblock %}

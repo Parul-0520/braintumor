@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block title %}For Good Mental Health – BrainScan AI{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mental_health.css') }}">
+
+<!-- ─── HERO ─────────────────────────────────────────────────────── -->
+<section class="mh-hero">
+  <div class="mh-hero__blob mh-hero__blob--1"></div>
+  <div class="mh-hero__blob mh-hero__blob--2"></div>
+  <div class="mh-hero__inner">
+    <span class="mh-hero__tag">You are not alone</span>
+    <h1 class="mh-hero__title">Your mind matters<br>as much as your scan.</h1>
+    <p class="mh-hero__sub">Healing is not just physical. Here you'll find stories, comfort, and a quick check-in to help you know what to do next.</p>
+    <a href="#assessment" class="mh-btn mh-btn--primary">Take the check-in →</a>
+  </div>
+</section>
+
+<!-- ─── SUPPORT CARDS ─────────────────────────────────────────────── -->
+<section class="mh-cards-section">
+  <div class="container">
+    <h2 class="mh-section-title">What are you feeling right now?</h2>
+    <p class="mh-section-sub">Tap a card that speaks to you.</p>
+
+    <div class="mh-cards-grid">
+      <!-- Card 1 -->
+      <a href="https://www.youtube.com/watch?v=YjMed9F2Ng4" target="_blank" rel="noopener" class="mh-card mh-card--teal">
+        <div class="mh-card__emoji">😔</div>
+        <h3 class="mh-card__title">Feeling Low?</h3>
+        <p class="mh-card__desc">Watch a brain-tumor survivor share how they found joy again after diagnosis.</p>
+        <span class="mh-card__link">▶ Watch on YouTube</span>
+      </a>
+
+      <!-- Card 2 -->
+      <a href="https://www.youtube.com/watch?v=Re6T5vcqTmA" target="_blank" rel="noopener" class="mh-card mh-card--violet">
+        <div class="mh-card__emoji">😰</div>
+        <h3 class="mh-card__title">Afraid of Treatment?</h3>
+        <p class="mh-card__desc">A patient walks you through what chemo and radiation actually felt like — honestly and hopefully.</p>
+        <span class="mh-card__link">▶ Watch on YouTube</span>
+      </a>
+
+      <!-- Card 3 -->
+      <a href="https://canceradvocacy.org/get-involved/survivor-stories/" target="_blank" rel="noopener" class="mh-card mh-card--rose">
+        <div class="mh-card__emoji">🌱</div>
+        <h3 class="mh-card__title">Need a Story of Hope?</h3>
+        <p class="mh-card__desc">Read a survivor's story on Cancer.net — from diagnosis to living fully beyond cancer.</p>
+        <span class="mh-card__link">📖 Read the story</span>
+      </a>
+
+      <!-- Card 4 -->
+      <a href="https://www.youtube.com/watch?v=YjMed9F2Ng4" target="_blank" rel="noopener" class="mh-card mh-amber">
+        <div class="mh-card__emoji">🧘</div>
+        <h3 class="mh-card__title">Feeling Anxious?</h3>
+        <p class="mh-card__desc">A 10-minute guided meditation made specifically for cancer patients to calm the nervous system.</p>
+        <span class="mh-card__link">▶ Watch on YouTube</span>
+      </a>
+
+      <!-- Card 5 -->
+      <a href="https://braintumor.org/brain-tumors/life-after-diagnosis/emotional-support/" target="_blank" rel="noopener" class="mh-card mh-card--sky">
+        <div class="mh-card__emoji">🤝</div>
+        <h3 class="mh-card__title">Want to Talk to Someone?</h3>
+        <p class="mh-card__desc">The National Brain Tumor Society's emotional support resources — counselors and groups.</p>
+        <span class="mh-card__link">🌐 Visit resource</span>
+      </a>
+
+      <!-- Card 6 -->
+      <a href="https://youtube.com/shorts/qn_8jINSwiw?si=8AILFb0wA7cfeUZ1" target="_blank" rel="noopener" class="mh-card mh-card--green">
+        <div class="mh-card__emoji">💪</div>
+        <h3 class="mh-card__title">Looking for Inspiration?</h3>
+        <p class="mh-card__desc">Meet real patients who completed treatment and are now thriving and living active lives.</p>
+        <span class="mh-card__link">▶ Watch on YouTube</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ASSESSMENT FORM ────────────────────────────────────────────── -->
+<section class="mh-assessment" id="assessment">
+  <div class="container">
+    <div class="mh-form-wrap">
+      <form id="mhForm" class="mh-form">
+        <h2 class="mh-section-title">Deep Check-in</h2>
+        
+        <!-- Q1-Q3 (Existing) -->
+        <div class="mh-q"><p class="mh-q__label">1. Mood today?</p>
+          <div class="mh-options">
+            <label><input type="radio" name="q1" value="low" required> 😔 Heavy</label>
+            <label><input type="radio" name="q1" value="mid"> 😐 Flat</label>
+            <label><input type="radio" name="q1" value="high"> 😊 Good</label>
+          </div>
+        </div>
+
+        <div class="mh-q"><p class="mh-q__label">2. Sleep quality?</p>
+          <div class="mh-options">
+            <label><input type="radio" name="q2" value="poor" required> Restless</label>
+            <label><input type="radio" name="q2" value="good"> Rested</label>
+          </div>
+        </div>
+
+        <div class="mh-q"><p class="mh-q__label">3. Thoughts of giving up?</p>
+          <div class="mh-options">
+            <label><input type="radio" name="q3" value="yes" required> Yes</label>
+            <label><input type="radio" name="q3" value="no"> No</label>
+          </div>
+        </div>
+
+        <!-- NEW Q4-Q10 -->
+        <div class="mh-q"><p class="mh-q__label">4. Current energy levels?</p>
+          <div class="mh-options">
+            <label><input type="radio" name="q4" value="exhausted" required> Totally drained</label>
+            <label><input type="radio" name="q4" value="fine"> I have some energy</label>
+          </div>
+        </div>
+
+        <div class="mh-q"><p class="mh-q__label">5. Can you focus on daily tasks?</p>
+          <div class="mh-options">
+            <label><input type="radio" name="q5" value="no" required> My mind is racing</label>
+            <label><input type="radio" name="q5" value="yes"> Yes, mostly</label>
+          </div>
+        </div>
+
+        <div class="mh-q"><p class="mh-q__label">6. Have you talked to a friend today?</p>
+          <div class="mh-options">
+            <label><input type="radio" name="q6" value="no" required> No, I'm isolating</label>
+            <label><input type="radio" name="q6" value="yes"> Yes, I've chatted</label>
+          </div>
+        </div>
+
+        <div class="mh-q"><p class="mh-q__label">7. Fear of the future?</p>
+          <div class="mh-options">
+            <label><input type="radio" name="q7" value="high" required> It's all I think about</label>
+            <label><input type="radio" name="q7" value="low"> I'm taking it day by day</label>
+          </div>
+        </div>
+
+        <div class="mh-q"><p class="mh-q__label">8. Physical comfort level (pain/discomfort)?</p>
+          <div class="mh-options">
+            <label><input type="radio" name="q8" value="high" required> High discomfort</label>
+            <label><input type="radio" name="q8" value="low"> Manageable</label>
+          </div>
+        </div>
+
+        <div class="mh-q"><p class="mh-q__label">9. Appetite?</p>
+          <div class="mh-options">
+            <label><input type="radio" name="q9" value="poor" required> Not eating well</label>
+            <label><input type="radio" name="q9" value="normal"> Eating normally</label>
+          </div>
+        </div>
+
+        <div class="mh-q"><p class="mh-q__label">10. Do you feel in control of your treatment plan?</p>
+          <div class="mh-options">
+            <label><input type="radio" name="q10" value="no" required> I feel lost</label>
+            <label><input type="radio" name="q10" value="yes"> I understand the steps</label>
+          </div>
+        </div>
+
+        <button type="submit" class="mh-btn mh-btn--primary">Generate My Action Plan →</button>
+      </form>
+
+      <div id="mhResult" class="mh-result" style="display:none;">
+        <div id="mhResultContent"></div>
+        <button class="mh-btn" id="mhBack" style="background:#666; margin-top:20px;">Redo Assessment</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/mental_health.js') }}"></script>
+{% endblock %}

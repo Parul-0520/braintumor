@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Results - Brain Tumor Detection{% endblock %}
+
+{% block content %}
+<section class="results-section">
+    <div class="container">
+        <h1>Detection Results</h1>
+        
+        <div class="result-card">
+            <div class="result-header">
+                <h2>Analysis Complete</h2>
+                <div class="confidence-score">
+                    <span class="score">{{ "%.2f"|format(result.confidence * 100) }}%</span>
+                    <span class="label">Confidence</span>
+                </div>
+            </div>
+            
+            <div class="result-details">
+                <div class="tumor-type">
+                    <h3>Tumor Type Detected:</h3>
+                    <p class="tumor-name">{{ result.tumor_type.title() }}</p>
+                </div>
+                
+                <div class="description">
+                    <h3>Description:</h3>
+                    <p>{{ result.description }}</p>
+                </div>
+            </div>
+            
+            <div class="actions">
+                <a href="{{ url_for('download_report') }}" class="btn btn-secondary">Download PDF Report</a>
+                <a href="{{ url_for('detect') }}" class="btn btn-primary">Analyze Another Image</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

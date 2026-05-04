@@ -1,0 +1,508 @@
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f9fa;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navigation */
+.navbar {
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 20px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #007bff;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 2rem;
+}
+
+.nav-links a {
+    color: #333;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #007bff;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #545b62;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #5fd0d8 0%, #bfebf2 100%);
+    color: white;
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+/* Features */
+.features {
+    padding: 4rem 0;
+    background-color: white;
+}
+
+.features h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: #333;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    background-color: #f8f9fa;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.feature-card h3 {
+    color: #007bff;
+    margin-bottom: 1rem;
+}
+
+/* Upload Section */
+.detect-section {
+    padding: 4rem 0;
+    background-color: white;
+}
+
+.detect-section h1 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+.detect-section > .container > p {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: #666;
+}
+
+.upload-area {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.drop-zone {
+    border: 2px dashed #007bff;
+    border-radius: 8px;
+    padding: 3rem;
+    text-align: center;
+    background-color: #f8f9fa;
+    transition: border-color 0.3s, background-color 0.3s;
+    cursor: pointer;
+}
+
+.drop-zone:hover,
+.drop-zone.dragover {
+    border-color: #0056b3;
+    background-color: #e9ecef;
+}
+
+.upload-icon {
+    width: 3rem;
+    height: 3rem;
+    color: #007bff;
+    margin-bottom: 1rem;
+}
+
+.browse-link {
+    color: #007bff;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* Results */
+.results-section {
+    padding: 4rem 0;
+    background-color: white;
+}
+
+.results-section h1 {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: #333;
+}
+
+.result-card {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.confidence-score {
+    text-align: center;
+}
+
+.confidence-score .score {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #007bff;
+    display: block;
+}
+
+.confidence-score .label {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.tumor-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #dc3545;
+    margin-top: 0.5rem;
+}
+
+.actions {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.actions .btn {
+    margin: 0 1rem;
+}
+
+/* Hospital Finder */
+.hospital-finder-section {
+    padding: 4rem 0;
+    background-color: white;
+}
+
+.hospital-finder-section h1 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+.hospital-finder-section > .container > p {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: #666;
+}
+
+.map-container {
+    margin-bottom: 3rem;
+}
+
+.hospital-info {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hospital-info ul {
+    list-style: none;
+    padding: 0;
+}
+
+.hospital-info li {
+    margin: 0.5rem 0;
+}
+
+/* About */
+.about-section {
+    padding: 4rem 0;
+    background-color: white;
+}
+
+.about-section h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #333;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.about-card {
+    background-color: #f8f9fa;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.about-card h2 {
+    color: #007bff;
+    margin-bottom: 1rem;
+}
+
+.disclaimer {
+    background-color: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+}
+
+/* Contact */
+.contact-section {
+    padding: 4rem 0;
+    background-color: white;
+}
+
+.contact-section h1 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+.contact-section > .container > p {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: #666;
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+.contact-info h2,
+.contact-form h2 {
+    margin-bottom: 2rem;
+    color: #333;
+}
+
+.contact-item {
+    margin-bottom: 2rem;
+}
+
+.contact-item h3 {
+    color: #007bff;
+    margin-bottom: 0.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+/* Login */
+.login-section {
+    padding: 4rem 0;
+    background-color: white;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+}
+
+.login-card {
+    max-width: 400px;
+    margin: 0 auto;
+    background-color: #f8f9fa;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.login-card h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #333;
+}
+
+.login-note {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Footer */
+.footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 4rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar .container {
+        flex-direction: column;
+    }
+    
+    .nav-links {
+        margin-top: 1rem;
+    }
+    
+    .nav-links li {
+        margin-left: 1rem;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .result-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .actions .btn {
+        display: block;
+        margin: 1rem 0;
+    }
+}
+
+/* Locate Me Button - Eye Pleasing Style */
+#locate-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* Space for a map icon if you add one */
+    background: linear-gradient(135deg, #38a169 0%, #2f855a 100%); /* Elegant Green */
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 14px 0 rgba(56, 161, 105, 0.3);
+    margin-bottom: 20px; /* Space before the map */
+}
+
+#locate-btn:hover {
+    background: linear-gradient(135deg, #2f855a 0%, #276749 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(43, 108, 176, 0.23);
+}
+
+#locate-btn:active {
+    transform: translateY(0);
+}
+
+/* Optional: Pulse effect to grab attention */
+#locate-btn {
+    animation: shadow-pulse 2s infinite;
+}
+
+@keyframes shadow-pulse {
+    0% {
+        box-shadow: 0 0 0 0px rgba(56, 161, 105, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(56, 161, 105, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0px rgba(56, 161, 105, 0);
+    }
+}

@@ -1,0 +1,86 @@
+/* Force basic layout resets */
+* { box-sizing: border-box; }
+
+:root {
+  --mh-teal: #0d9488;
+  --mh-violet: #7c3aed;
+  --mh-rose: #e11d48;
+  --mh-amber: #d97706;
+  --mh-sky: #0284c7;
+  --mh-green: #16a34a;
+  --mh-bg: #f0fdf4;
+}
+
+/* Fix the Hero Section */
+.mh-hero {
+  padding: 80px 20px !important;
+  background: linear-gradient(135deg, #f0fdf4, #e0f2fe) !important;
+  text-align: center;
+  border-radius: 0 0 50px 50px;
+}
+
+/* THE FIX FOR THE CARDS: This forces them to sit side-by-side */
+.mh-cards-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+  gap: 20px !important;
+  max-width: 1200px;
+  margin: 40px auto !important;
+  padding: 0 20px;
+}
+
+/* Fix the Card Appearance */
+.mh-card {
+  background: white !important;
+  padding: 25px !important;
+  border-radius: 20px !important;
+  text-decoration: none !important;
+  color: #1a2e25 !important;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+  border-top: 6px solid var(--mh-teal) !important;
+  display: flex !important;
+  flex-direction: column;
+  transition: transform 0.3s;
+}
+
+.mh-card:hover { transform: translateY(-5px); }
+.mh-card--violet { border-top-color: var(--mh-violet) !important; }
+.mh-card--rose { border-top-color: var(--mh-rose) !important; }
+.mh-card--amber { border-top-color: var(--mh-amber) !important; }
+.mh-card--sky { border-top-color: var(--mh-sky) !important; }
+.mh-card--green { border-top-color: var(--mh-green) !important; }
+
+.mh-card__emoji { font-size: 2.5rem; margin-bottom: 10px; }
+.mh-card__title { font-size: 1.4rem; margin: 0 0 10px 0; font-weight: bold; }
+.mh-card__desc { font-size: 0.95rem; color: #52796f; margin-bottom: 15px; flex-grow: 1; }
+.mh-card__link { font-weight: bold; color: var(--mh-teal); }
+
+/* Assessment Form */
+.mh-form-wrap {
+  max-width: 800px;
+  margin: 40px auto;
+  background: white;
+  padding: 40px;
+  border-radius: 30px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+}
+
+.mh-options label {
+  display: block;
+  padding: 15px;
+  margin-bottom: 10px;
+  border: 2px solid #eee;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.mh-btn {
+  background: #059669;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 50px;
+  text-decoration: none;
+  display: inline-block;
+  border: none;
+  font-weight: bold;
+}
